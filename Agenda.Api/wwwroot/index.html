@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Agenda Telefônica</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root { --b:#0d6efd; --ok:#198754; --muted:#666; --danger:#dc3545; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:24px; max-width:980px; }
+    h1 { margin:0 0 18px; font-size:28px; }
+    h2 { margin:0 0 12px; font-size:20px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; cursor:pointer; background:var(--b); color:#fff; border:0; padding:10px 14px; border-radius:10px; font-weight:600; }
+    .btn.secondary { background:#e9ecef; color:#222; border:1px solid #d0d7de; }
+    .btn.ok { background:var(--ok); }
+    .btn.danger { background:var(--danger); }
+    .btn.small { padding:6px 10px; border-radius:8px; }
+    .topbar { display:flex; gap:10px; margin:8px 0 20px; flex-wrap:wrap; }
+    .card { border:1px solid #e5e5e5; border-radius:14px; padding:16px; margin:16px 0; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; align-items:end; }
+    label { display:block; font-size:13px; color:#444; margin-bottom:6px; }
+    input { padding:10px; border-radius:10px; border:1px solid #cfd8e3; min-width:220px; font-size:14px; }
+    input:focus { outline:2px solid #b6d4fe; border-color:#b6d4fe; }
+    input.small { min-width:160px; }
+    .muted { color:var(--muted); font-size:12px; }
+    .hidden { display:none; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th, td { padding:10px; border-bottom:1px solid #eee; text-align:left; vertical-align:top; }
+    .actions { white-space:nowrap; }
+    .phone-row { display:flex; gap:8px; margin-bottom:8px; align-items:center; }
+    .divider { height:1px; background:#eee; margin:12px 0; }
+    .spacer { flex:1; }
+    .toolbar { display:flex; gap:10px; align-items:center; margin-bottom:10px; }
+    code { background:#f6f8fa; padding:2px 6px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <h1>📒 Agenda Telefônica</h1>
+
+  <!-- Pagina Inicial -->
+  <section id="secHome" class="card">
+    <h2>CONTATO</h2>
+    <div class="topbar">
+      <button id="btnHomeNew" class="btn">Novo Contato</button>
+      <button id="btnHomeSearch" class="btn secondary">Pesquisar Contato</button>
+    </div>
+  </section>
+
+  <section id="secForm" class="card hidden">
+    <div class="toolbar">
+      <h2 id="formTitle" style="margin:0">Novo contato</h2>
+      <div class="spacer"></div>
+    </div>
+
+    <form id="formContato">
+      <input type="hidden" id="contatoId" />
+
+      <div class="row">
+        <div>
+          <label for="nome">Nome</label>
+          <input id="nome" maxlength="100" required placeholder="Ex.: Ana Silva" />
+        </div>
+        <div>
+          <label for="idade">Idade</label>
+          <input id="idade" class="small" inputmode="numeric" pattern="[0-9]*" placeholder="Ex.: 28" required />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div>
+        <label>Telefones (DDD obrigatório)</label>
+        <div id="telefones"></div>
+        <div class="row">
+          <button type="button" id="btnAddPhone" class="btn secondary small">+ Adicionar telefone</button>
+          <button type="button" id="btnClearAll" class="btn danger small">Limpar todos</button>
+        </div>
+        <div class="muted" style="margin-top:6px">
+          Formatos: <code>(DD) 99999-9999</code> ou <code>(DD) 3333-4444</code>.
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <button type="submit" id="btnSalvar" class="btn ok">Incluir contato</button>
+        <button type="button" id="btnCancelarForm" class="btn danger">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Pesquisar Contato -->
+  <section id="secSearch" class="card hidden">
+    <div class="toolbar">
+      <h2 id="searchTitle" style="margin:0">Pesquisar contato</h2>
+      <div class="spacer"></div>
+    </div>
+
+     <div class="row">
+       <div>
+         <label for="qNome">Nome contém</label>
+         <input id="qNome" placeholder="Ex.: ana" />
+        </div>
+        <div>
+           <label for="qNumero">Número contém</label>
+          <input id="qNumero" placeholder="Ex.: 9999" />
+        </div>
+      </div>
+
+    <div style="margin-top:12px" class="row">
+      <button id="btnPesquisar" class="btn" type="button">Pesquisar</button>
+      <button id="btnCancelarSearch" class="btn danger" type="button">Cancelar</button>
+      <button id="btnLimpar" class="btn secondary" type="button">Limpar</button>
+    </div>
+
+    <div id="results">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Idade</th>
+            <th>Telefones</th>
+            <th style="width:180px">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="grid">
+          <tr><td colspan="4" class="muted">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
